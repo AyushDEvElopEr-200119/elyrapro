@@ -7,7 +7,7 @@ import { company } from "@/lib/site";
 // A route with a file extension skips the trailing-slash redirect, so crawlers get it directly.
 export const dynamic = "force-static";
 
-const logo = `data:image/png;base64,${readFileSync(join(process.cwd(), "public/assets/brand/elyra-logo-light.png")).toString("base64")}`;
+const logo = `data:image/png;base64,${readFileSync(join(process.cwd(), "public/assets/brand/elyra-logo-white.png")).toString("base64")}`;
 
 export function GET() {
   return new ImageResponse(
@@ -21,7 +21,7 @@ export function GET() {
       >
         <div style={{ display: "flex", alignSelf: "flex-start" }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={logo} width={308} height={130} alt={company.name} />
+          <img src={logo} width={372} height={130} alt={company.name} />
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
           <span style={{ fontSize: 84, lineHeight: 1.02, letterSpacing: -3.5, maxWidth: 980 }}>{company.tagline}.</span>

@@ -1,13 +1,13 @@
 /* Elyra Technologies logo (public/assets/brand), always on a transparent background.
-   elyra-logo-source.png is the file as supplied (off-white background). Cut out from it:
-   - elyra-logo.webp        dark lettering, for light backgrounds
-   - elyra-logo-light.webp  white lettering and no drop shadow, for dark backgrounds
+   elyra-logo-original.webp is the untouched file as supplied. Made from it:
+   - elyra-logo.webp        the logo as supplied, dark lettering, for light backgrounds
+   - elyra-logo-white.webp  the same with white lettering, for dark backgrounds
    - elyra-mark.webp        just the mark */
 const BRAND = "/assets/brand";
 
 /** Just the mark, cropped from the logo. */
 export function LogoMark() {
-  return <img className="logo-mark" src={`${BRAND}/elyra-mark.webp`} width={232} height={253} alt="" />;
+  return <img className="logo-mark" src={`${BRAND}/elyra-mark.webp`} width={657} height={652} alt="" />;
 }
 
 /**
@@ -19,9 +19,9 @@ export function Logo({ tone = "auto" }: { tone?: "auto" | "dark" | "light" }) {
   const img = (v: "dark" | "light") => (
     <img
       className={`logo-img logo-img-${v}`}
-      src={`${BRAND}/${v === "light" ? "elyra-logo-light" : "elyra-logo"}.webp`}
-      width={600}
-      height={253}
+      src={`${BRAND}/${v === "light" ? "elyra-logo-white" : "elyra-logo"}.webp`}
+      width={1867}
+      height={652}
       alt={v === "light" && tone === "auto" ? "" : "Elyra Technologies"}
     />
   );
