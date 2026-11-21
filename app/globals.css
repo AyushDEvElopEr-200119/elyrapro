@@ -2697,7 +2697,7 @@ main:focus { outline: none; }
 .header .logo .brand { font-size: 1rem; transition: color .45s var(--ease); }
 .header.on-dark .brand { color: #fff; --logo-blue: #5b8fff; }
 /* Elyra logo, transparent: dark lettering on light grounds, white lettering over dark sections */
-.header .logo-img { height: 40px; }
+.header .logo-img { height: 50px; }
 .logo-lockup { display: inline-grid; }
 .logo-lockup > .logo-img { grid-area: 1 / 1; transition: opacity .4s var(--ease); }
 .logo-lockup > .logo-img-dark + .logo-img-light { opacity: 0; }
