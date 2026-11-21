@@ -2,9 +2,9 @@ import { Logo } from "./Brand";
 
 /**
  * Page-load preloader, about 7.6s of kinetic type (paced so every word can be read), then a shutter reveal:
- *   0.25–3.75s the words, one at a time, in huge type: Business, Household duties, Marketing, Promotions
- *   3.75–5.1s  "We help you automate everything!"
- *   5.1–6.1s   the Elyra mark and wordmark
+ *   0.25–3.75s the products, one at a time, in huge type: Flights, Hotels, Holidays, Payments
+ *   3.75–5.1s  "One platform. Your brand."
+ *   5.1–6.1s   the Elyra logo
  *   6.15–7.6s  the screen splits into six shutters that lift one after another onto the page
  * Corners carry the brand, a label, "Loading" and a 0–100 counter over a filling hairline.
  * Everything moves with transform and opacity only, so it stays smooth on phones.
@@ -18,7 +18,7 @@ import { Logo } from "./Brand";
 const OPEN_MS = 6410;
 const DONE_MS = 7600;
 
-const products = ["Business", "Household duties", "Marketing", "Promotions"];
+const products = ["Flights", "Hotels", "Holidays", "Payments"];
 const SHUTTERS = 6;
 
 // "Skip intro" (the button, or Esc) clears both timers, fades the preloader out over SKIP_MS
@@ -44,7 +44,7 @@ export function Preloader() {
         <span className="pl-glow" />
         <div className="pl-corners mono">
           <span className="pl-lockup" lang="en"><Logo tone="light" /></span>
-          <span>Business automation</span>
+          <span>Travel booking software</span>
           <span className="pl-loading">Loading<i>.</i><i>.</i><i>.</i></span>
           <span className="pl-count" />
           <span className="pl-line" />
@@ -54,8 +54,8 @@ export function Preloader() {
             {products.map((w, i) => <span key={w} style={vars({ "--i": i })}>{w}.</span>)}
           </p>
           <p className="pl-pitch">
-            <span className="pl-l"><span>We help you</span></span>
-            <span className="pl-l"><em>automate everything!</em></span>
+            <span className="pl-l"><span>One platform.</span></span>
+            <span className="pl-l"><em>Your brand.</em></span>
           </p>
           <p className="pl-brand">
             <span className="pl-mark pl-logo"><Logo tone="light" /></span>

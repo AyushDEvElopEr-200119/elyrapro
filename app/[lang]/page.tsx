@@ -27,15 +27,15 @@ export default async function HomePage({ params }: LangParams) {
         <div className="hw-bg" aria-hidden="true" />
         <HeroWave />
         <div className="hw-content">
-          <p className="hw-badge"><span className="hw-gear" aria-hidden="true">⚙</span>Business Automation Platform</p>
+          <p className="hw-badge"><span className="hw-gear" aria-hidden="true">⚙</span>Software · Automation · AI</p>
           <h1 className="hw-title">
-            <span className="hl" style={{ "--i": 0 } as React.CSSProperties}><span>Automate Your Business Workflows —</span></span>
-            <span className="hl" style={{ "--i": 1 } as React.CSSProperties}><span>From <em>Operations to Growth</em> on One Platform</span></span>
+            <span className="hl" style={{ "--i": 0 } as React.CSSProperties}><span>We help you automate</span></span>
+            <span className="hl" style={{ "--i": 1 } as React.CSSProperties}><span>your <em>business.</em></span></span>
           </h1>
-          <p className="hw-lead">Elyra brings your business operations, apps, data and teams together in a single, powerful platform — to automate, integrate and scale with confidence.</p>
+          <p className="hw-lead">Elyra helps businesses simplify their operations through custom software, business automation, AI and system integration, with ready-made platforms for business management and travel.</p>
           <div className="hw-ctas">
             <Link href="/request-demo/" className="hw-btn hw-btn-primary press">Request a Demo <span className="hw-arrow" aria-hidden="true">↗</span></Link>
-            <Link href="/automation/" className="hw-btn hw-btn-ghost press"><span className="hw-play" aria-hidden="true" />See How It Works</Link>
+            <a href="#expertise" className="hw-btn hw-btn-ghost press"><span className="hw-play" aria-hidden="true" />Explore what we do</a>
           </div>
         </div>
       </section>
@@ -53,7 +53,7 @@ export default async function HomePage({ params }: LangParams) {
       <section className="expertise container" id="expertise">
         <div className="split-head">
           <h2 className="h2 reveal">We build. We connect.<br />We automate.</h2>
-          <p className="reveal">Most projects need more than one of these. We handle all four, so you don&apos;t have to coordinate separate vendors.</p>
+          <p className="reveal">Most projects need more than one of these. We handle all four, so you don&apos;t have to coordinate separate suppliers.</p>
         </div>
         <div className="api-grid two">
           {expertise.map(([t, d]) => <article className="api reveal" key={t}><h3>{t}</h3><p>{d}</p></article>)}
