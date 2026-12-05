@@ -4,6 +4,7 @@ import { countries } from "@/lib/countries";
 import { getLang, localize, t } from "@/lib/i18n";
 import { company } from "@/lib/site";
 import { bookingConfigured } from "@/lib/demo/config";
+import { emailConfigured } from "@/lib/server/email/config";
 import type { Pair } from "@/lib/content";
 import type { Crumb } from "@/lib/seo";
 import { Chev } from "./Brand";
@@ -226,7 +227,8 @@ const schedulerLabels: SchedulerLabels = {
 export function LeadForm({ id = "leadForm", submit = "Request a Demo", preset = "", endpoint = "", booking = false }: { id?: string; submit?: string; preset?: string; endpoint?: string; booking?: boolean }) {
   // Calendar booking when it's set up; otherwise the form opens a pre-filled email draft (mailto).
   const booked = booking && bookingConfigured();
-  const action = booked ? "/api/demo/book/" : endpoint || undefined;
+  // Without calendar booking, requests are emailed through Microsoft 365 SMTP (/api/contact/, as in Hawyia).
+  const action = booked ? "/api/demo/book/" : endpoint || (emailConfigured() ? "/api/contact/" : undefined);
   return (
     <form className="lead reveal" id={id} noValidate data-endpoint={action} data-booking={booked ? "" : undefined} data-mailto={company.email}>
       <div className="f"><label htmlFor={`${id}-name`}>Full name</label><input id={`${id}-name`} name="name" autoComplete="name" required /><small className="err" aria-live="polite" /></div>
