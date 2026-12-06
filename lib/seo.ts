@@ -6,7 +6,7 @@ import type { Pair } from "./content";
 export type Crumb = { label: string; href?: string };
 
 export const siteDescription =
-  "Elyra helps businesses simplify their operations through custom software, business automation, AI and system integration, with ready-made platforms for business management and travel.";
+  "White-label and custom travel booking software from Elyra: flights, hotels, holidays and payments, B2C, B2B and corporate portals, supplier APIs and travel back-office.";
 
 // the share card drawn by app/og.png/route.tsx
 const shareImage = { url: "/og.png", width: 1200, height: 630, alt: `${company.name} — ${company.tagline}` };

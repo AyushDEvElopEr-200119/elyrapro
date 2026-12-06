@@ -125,7 +125,6 @@ export const nav: NavItem[] = [
       },
     },
   },
-  { label: "Automation", href: "/automation/" },
   {
     label: "API Integrations",
     mega: {
@@ -144,6 +143,12 @@ export const nav: NavItem[] = [
     mega: {
       columns: [
         { title: "Run your business", links: products.map((p) => ({ href: `/business-software/${p.slug}/`, label: p.name, desc: p.short })) },
+        { title: "Beyond travel", links: [
+          { href: "/automation/", label: "Business Automation", desc: "Workflows, approvals and reports that run themselves" },
+          { href: "/business-software/#ai", label: "Artificial Intelligence", desc: "AI built into your apps and processes" },
+          { href: "/business-software/#integrations", label: "System Integration", desc: "APIs, CRM, ERP and cloud apps connected" },
+          { href: "/business-software/#custom", label: "Custom Software", desc: "Web, mobile, SaaS and enterprise platforms" },
+        ] },
       ],
       aside: {
         title: "One login for the back office",

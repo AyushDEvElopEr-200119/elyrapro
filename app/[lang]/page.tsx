@@ -5,9 +5,9 @@ import { Photo } from "@/components/Photo";
 import { HeroWave } from "@/components/HeroWave";
 import { FaqBlock, JsonLd, ProcessTable, Statement, Lines } from "@/components/sections";
 import {
-  aiCapabilities, apiCategories, automationTabs, devServices, expertise, homeFaq, homeSteps,
-  industries, marqueeItems, productRows, whyItems,
+  travelBusinesses, travelExpertise, travelFaq, travelMarquee, travelRows, travelSteps, travelWhy,
 } from "@/lib/home";
+import { apis, services } from "@/lib/site";
 import { faqSchema, metaFor, siteDescription } from "@/lib/seo";
 
 export const generateMetadata = metaFor({
@@ -19,7 +19,6 @@ const pad = (i: number) => String(i + 1).padStart(2, "0");
 
 export default async function HomePage({ params }: LangParams) {
   setLang((await params).lang);
-  const tabKeys = Object.keys(automationTabs);
   return (
     <>
       {/* ============ HERO ============ */}
@@ -27,12 +26,12 @@ export default async function HomePage({ params }: LangParams) {
         <div className="hw-bg" aria-hidden="true" />
         <HeroWave />
         <div className="hw-content">
-          <p className="hw-badge"><span className="hw-gear" aria-hidden="true">⚙</span>Software · Automation · AI</p>
+          <p className="hw-badge"><span className="hw-gear" aria-hidden="true">✈</span>Flights · Hotels · Holidays · Payments</p>
           <h1 className="hw-title">
-            <span className="hl" style={{ "--i": 0 } as React.CSSProperties}><span>We help you automate</span></span>
-            <span className="hl" style={{ "--i": 1 } as React.CSSProperties}><span>your <em>business.</em></span></span>
+            <span className="hl" style={{ "--i": 0 } as React.CSSProperties}><span>Travel booking software,</span></span>
+            <span className="hl" style={{ "--i": 1 } as React.CSSProperties}><span>under <em>your brand.</em></span></span>
           </h1>
-          <p className="hw-lead">Elyra helps businesses simplify their operations through custom software, business automation, AI and system integration, with ready-made platforms for business management and travel.</p>
+          <p className="hw-lead">Elyra builds white-label and custom travel technology: booking platforms, B2C, B2B and corporate portals, supplier integrations and the back-office that runs it all.</p>
           <div className="hw-ctas">
             <Link href="/request-demo/" className="hw-btn hw-btn-primary press">Request a Demo <span className="hw-arrow" aria-hidden="true">↗</span></Link>
             <a href="#expertise" className="hw-btn hw-btn-ghost press"><span className="hw-play" aria-hidden="true" />Explore what we do</a>
@@ -42,7 +41,7 @@ export default async function HomePage({ params }: LangParams) {
 
       {/* ============ STATEMENT ============ */}
       <section className="statement">
-        <Statement text="Every business loses time to work that technology could handle. We bring software, automation and AI together to make your work simpler, faster and smarter, whether that means automating one task or building a complete system." />
+        <Statement text="Travel businesses lose bookings to slow, disconnected systems. We give you one platform for flights, hotels, holidays and payments, under your brand, so you can sell more and spend less time keeping it running." />
         <div className="cta-row reveal">
           <Link href="/contact/" className="btn-pill press">Let&apos;s talk <Chev /></Link>
           <a href="#expertise" className="link">Explore what we do <Chev /></a>
@@ -52,26 +51,26 @@ export default async function HomePage({ params }: LangParams) {
       {/* ============ EXPERTISE ============ */}
       <section className="expertise container" id="expertise">
         <div className="split-head">
-          <h2 className="h2 reveal">We build. We connect.<br />We automate.</h2>
-          <p className="reveal">Most projects need more than one of these. We handle all four, so you don&apos;t have to coordinate separate suppliers.</p>
+          <h2 className="h2 reveal">Everything a travel<br />business runs on</h2>
+          <p className="reveal">Most travel businesses need more than one of these. We handle all four, so you don&apos;t have to coordinate separate suppliers.</p>
         </div>
         <div className="api-grid two">
-          {expertise.map(([t, d]) => <article className="api reveal" key={t}><h3>{t}</h3><p>{d}</p></article>)}
+          {travelExpertise.map(([t, d]) => <article className="api reveal" key={t}><h3>{t}</h3><p>{d}</p></article>)}
         </div>
       </section>
 
       {/* ============ READY-TO-USE SOLUTIONS: one split card per area ============ */}
       <section className="products" id="solutions">
         <div className="products-head container">
-          <h2 className="h2 reveal">You may not need to<br />start from scratch</h2>
+          <h2 className="h2 reveal">Ready-made travel<br />platforms</h2>
           <div className="products-intro reveal">
-            <p>Ready-to-deploy platforms get you moving sooner, and we can tailor them to the way you work.</p>
-            <Link href="/contact/" className="link">Find the right fit <Chev /></Link>
+            <p>Ready-to-deploy travel platforms get you selling sooner, and we can tailor them to the way you work.</p>
+            <Link href="/solutions/" className="link">Compare all solutions <Chev /></Link>
           </div>
         </div>
 
         <div className="product-rows container">
-          {productRows.map((row, i) => (
+          {travelRows.map((row, i) => (
             <article className="prow reveal" key={row.title}>
               <Link href={row.href} className="prow-media press" aria-label={row.title}>
                 <Photo name={row.photo} sizes="(min-width: 861px) 56vw, 92vw" className="tile-bg" />
@@ -99,15 +98,15 @@ export default async function HomePage({ params }: LangParams) {
           <div className="bleed-media"><Photo name="bleed" className="media-bg" /></div>
           <div className="cd-layout">
             <div className="cd-head">
-              <p className="eyebrow light">Custom software</p>
-              <h2 className="bleed-title">Have an idea?<br />Let&apos;s build it.</h2>
-              <p className="cd-text">When existing software doesn&apos;t fit the way you operate, we&apos;ll build what does. We stay with you from planning and design through development and deployment.</p>
-              <Link href="/contact/" className="btn-pill press cd-cta">Build your software with us <Chev /></Link>
+              <p className="eyebrow light">Custom travel development</p>
+              <h2 className="bleed-title">Have a travel idea?<br />Let&apos;s build it.</h2>
+              <p className="cd-text">When a ready-made platform doesn&apos;t fit the way you sell travel, we&apos;ll build what does. We stay with you from planning and design through development and launch.</p>
+              <Link href="/contact/" className="btn-pill press cd-cta">Build your travel platform with us <Chev /></Link>
             </div>
             <ul className="cd-grid">
-              {devServices.map(([href, title, sub], i) => (
-                <li key={href}>
-                  <Link href={href} className="cd-item press"><span className="mono">{pad(i)}</span><b>{title}</b><small>{sub}</small><Chev /></Link>
+              {services.map((sv, i) => (
+                <li key={sv.slug}>
+                  <Link href={`/custom-development/${sv.slug}/`} className="cd-item press"><span className="mono">{pad(i)}</span><b>{sv.name}</b><small>{sv.short}</small><Chev /></Link>
                 </li>
               ))}
             </ul>
@@ -116,73 +115,36 @@ export default async function HomePage({ params }: LangParams) {
       </div>
       </section>
 
-      {/* ============ AUTOMATION ============ */}
-      <section className="features container" id="automation">
-        <h2 className="h2 center reveal">Stop repeating.<br />Start automating.</h2>
-        <p className="sub reveal">If a task follows the same steps every time, it&apos;s worth asking whether a person still needs to do it. Choose an area to see where automation can give you time back.</p>
-        <div className="tabs reveal" role="tablist" data-tabs>
-          <span className="tab-ind" aria-hidden="true" />
-          {tabKeys.map((k, i) => (
-            <button key={k} role="tab" id={`ft-${i}`} aria-controls={`fp-${i}`} aria-selected={i === 0} tabIndex={i === 0 ? 0 : -1}>{k}</button>
-          ))}
-        </div>
-        <div className="panels">
-          {tabKeys.map((k, i) => (
-            <div key={k} className={`panel${i === 0 ? " is-on" : ""}`} role="tabpanel" id={`fp-${i}`} aria-labelledby={`ft-${i}`} hidden={i !== 0}>
-              {automationTabs[k].map(([t, d]) => <div className="feat" key={t}><h3>{t}</h3><p>{d}</p></div>)}
-            </div>
-          ))}
-        </div>
-        <p className="fineprint"><Link className="link" href="/automation/">See how automation works <Chev /></Link></p>
-      </section>
-
-      {/* ============ ARTIFICIAL INTELLIGENCE ============ */}
-      <section className="engines container" id="ai">
-        <div className="split-head">
-          <h2 className="h2 reveal">AI that does real work<br />in your business</h2>
-          <p className="reveal">AI is already a practical tool. We add it to the systems you have and the applications you&apos;re building, where it makes a real difference.</p>
-        </div>
-        <div className="engine-grid bento">
-          {aiCapabilities.map(([icon, t, d], i) => (
-            <article className={`engine press reveal${i === 0 ? " eng-hero" : ""}`} key={t}>
-              <span className="eng-ico">{icon}</span>
-              <h3>{t}</h3><p>{d}</p>
-              {i === 0 && <Link href="/contact/" className="link">Explore AI possibilities <Chev /></Link>}
-            </article>
-          ))}
-        </div>
-      </section>
-
       {/* ============ INTEGRATION ============ */}
       <section className="marquee-sec" id="integrations">
         <div className="split-head container">
-          <h2 className="h2 reveal">Your systems should<br />work together</h2>
-          <p className="reveal">Problems start when your applications don&apos;t talk to each other. We connect them into one working environment, with fewer complications along the way.</p>
+          <h2 className="h2 reveal">Every supplier,<br />one platform</h2>
+          <p className="reveal">Flights, hotels, transfers, insurance and payments, connected through the supplier APIs you choose, so your customers book everything in one place.</p>
         </div>
-        <div className="marquee" aria-label="What we connect">
+        <div className="marquee" aria-label="Suppliers we connect">
           {[0, 1].map((copy) => (
             <div className="marquee-track" aria-hidden={copy === 1 || undefined} key={copy}>
-              {marqueeItems.map((m) => <span key={m}>{m}</span>)}
+              {travelMarquee.map((m) => <span key={m}>{m}</span>)}
             </div>
           ))}
         </div>
         <div className="api-grid container">
-          {apiCategories.map(([t, d]) => <article className="api reveal" key={t}><h3>{t}</h3><p>{d}</p></article>)}
+          {apis.map((a) => <Link href={`/api-integrations/${a.slug}/`} className="api reveal" key={a.slug}><h3>{a.name}</h3><p>{a.short}</p></Link>)}
         </div>
         <p className="fineprint">
-          <Link className="link" href="/contact/">Tell us what you need to connect <Chev /></Link><br />
+          <Link className="link" href="/api-integrations/">View the integration directory <Chev /></Link><br />
           Some integrations depend on access and agreements with the third-party provider.
         </p>
       </section>
 
       {/* ============ INDUSTRIES: pinned gallery ============ */}
       <section className="carousel-sec" id="industries">
-        <p className="eyebrow-serif">Industries we help work smarter</p>
+        <p className="eyebrow-serif">Travel businesses we power</p>
         <div className="carousel xp" data-hscroll>
           <button className="car-arrow prev press" aria-label="Previous">‹</button>
           <div className="car-viewport xp-frame">
             <div className="car-track">
-              {industries.map((m) => (
+              {travelBusinesses.map((m) => (
                 <article className="car-slide" style={{ "--g1": m.g1, "--g2": m.g2 } as React.CSSProperties} key={m.tag}>
                   <div className="car-art"><Photo name={m.photo} sizes="100vw" /></div>
                   <div className="car-glass"><small>{m.tag}</small><h3>{m.title}</h3><p>{m.text}</p></div>
@@ -191,9 +153,9 @@ export default async function HomePage({ params }: LangParams) {
             </div>
           </div>
           <button className="car-arrow next press" aria-label="Next">›</button>
-          <div className="car-dots" role="tablist" aria-label="Choose an industry">
-            {industries.map((m, i) => (
-              <button key={m.tag} role="tab" aria-label={`${m.tag} (${i + 1} of ${industries.length})`} aria-selected={i === 0} tabIndex={i === 0 ? 0 : -1} />
+          <div className="car-dots" role="tablist" aria-label="Choose a travel business">
+            {travelBusinesses.map((m, i) => (
+              <button key={m.tag} role="tab" aria-label={`${m.tag} (${i + 1} of ${travelBusinesses.length})`} aria-selected={i === 0} tabIndex={i === 0 ? 0 : -1} />
             ))}
           </div>
         </div>
@@ -201,9 +163,9 @@ export default async function HomePage({ params }: LangParams) {
 
       {/* ============ WHY ELYRA ============ */}
       <section className="why container" id="why">
-        <h2 className="h2 center reveal">We understand technology.<br />We understand business.</h2>
+        <h2 className="h2 center reveal">We understand technology.<br />We understand travel.</h2>
         <div className="why-grid">
-          {whyItems.map(([t, d], i) => (
+          {travelWhy.map(([t, d], i) => (
             <article className="why-item reveal" key={t}><span className="mono">{pad(i)}</span><h3>{t}</h3><p>{d}</p></article>
           ))}
         </div>
@@ -237,16 +199,16 @@ export default async function HomePage({ params }: LangParams) {
           </svg>
           <h2 className="effect-title"><Lines text="Simple<br />by<br />design" /></h2>
           <div className="effect-copy">
-            <p>You don&apos;t always need a new system. Sometimes it&apos;s a matter of connecting what you already have, or automating a single process. Sometimes a new application is the right answer. We help you choose the right approach, without technology for its own sake.</p>
+            <p>You don&apos;t always need a new platform. Sometimes it&apos;s a matter of connecting a new supplier, or adding a portal for your agents. Sometimes a full booking platform is the right answer. We help you choose, without technology for its own sake.</p>
             <Link href="/contact/" className="link light">Talk it through with us <Chev /></Link>
           </div>
         </div>
       </div>
       </section>
 
-      <ProcessTable steps={homeSteps} title="How ideas become solutions" />
-      <FaqBlock faq={homeFaq} />
-      <JsonLd data={faqSchema(homeFaq)} />
+      <ProcessTable steps={travelSteps} title="How we launch your travel business" />
+      <FaqBlock faq={travelFaq} />
+      <JsonLd data={faqSchema(travelFaq)} />
     </>
   );
 }

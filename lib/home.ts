@@ -131,3 +131,79 @@ export const homeFaq: Pair[] = [
   ["Do you work with startups?", "Yes. We work with businesses and entrepreneurs to turn ideas into working digital products."],
   ["How do we get started?", "Contact us and tell us what you want to build, improve or automate. We'll explore the options with you from there."],
 ];
+
+// ---------- Travel homepage ----------
+// The homepage covers travel only. The general software, automation, AI and integration
+// content above now lives on the Business Software page.
+
+export const travelExpertise: Pair[] = [
+  ["Booking platforms", "Flights, hotels, holidays, buses and cars, sold from one platform with your name on it."],
+  ["B2B & B2C portals", "Portals for travellers, agents, sub-agents and corporate clients, each with its own pricing and controls."],
+  ["Supplier connectivity", "GDS, LCC, NDC, hotel wholesalers, transfers, insurance and payment gateways, already connected."],
+  ["Back-office & CRM", "Bookings, accounting, enquiries and reports in the same system your sales run on."],
+];
+
+export const travelRows: { title: string; photo: string; href: string; desc: string; points: Pair[] }[] = [
+  {
+    title: "Booking platforms", photo: "tileWL", href: "/solutions/white-label-travel-booking-software/",
+    desc: "Launch a complete online travel business under your own brand, with live inventory and payments from day one.",
+    points: [["White-label booking", "A platform with your name on it"], ["Flights & hotels", "Search, fares, rooms and rates"], ["Holidays", "Packages, departures and pricing"]],
+  },
+  {
+    title: "Travel portals", photo: "tileB2B", href: "/solutions/b2b-travel-portal/",
+    desc: "Give every kind of customer the right way to book, from individual travellers to your agent network.",
+    points: [["B2C portal", "Self-service booking for travellers"], ["B2B & B2B2B", "Credit, markups and sub-agents"], ["Corporate travel", "Policies, approvals and spend"]],
+  },
+  {
+    title: "Travel back-office", photo: "tileAdmin", href: "/solutions/travel-management-software/",
+    desc: "Run the business behind the bookings: accounts, supplier payments, your own contracted inventory and customer follow-up.",
+    points: [["Travel management", "Accounting and reports"], ["Extranet", "Sell your own fares, hotels and packages"], ["Travel CRM", "Enquiries, quotes and follow-ups"]],
+  },
+  {
+    title: "Custom travel technology", photo: "tileCorp", href: "/custom-development/",
+    desc: "When a ready-made platform isn't the right fit, we build the travel website, engine, app or portal you need.",
+    points: [["Booking engines", "Built around your inventory"], ["Mobile apps", "Android & iOS for travellers and agents"], ["Integrations", "Connect the systems you already use"]],
+  },
+];
+
+export const travelMarquee = [
+  "✈ Flights & GDS", "▦ Hotels", "◎ Holidays", "⇄ Transfers & activities", "▭ Bus & car",
+  "◈ Payment gateways", "☂ Travel insurance", "₹ Recharge & bills",
+];
+
+export const travelBusinesses: { tag: string; title: string; text: string; photo: string; g1: string; g2: string }[] = [
+  { tag: "Online travel agencies", title: "Sell flights, hotels and holidays online, under your brand", text: "White-label booking, B2C portals, payments and mobile apps.", photo: "carOTA", g1: "#0d2d3a", g2: "#62c4d6" },
+  { tag: "Travel agents", title: "Online and counter sales in one system", text: "Agency software, CRM, quotes and back-office accounting.", photo: "carB2C", g1: "#0a2463", g2: "#4f7fe0" },
+  { tag: "B2B distributors", title: "Run an agent network with credit and markups per level", text: "B2B and B2B2B portals, sub-agents, wallets and reports.", photo: "carB2B2B", g1: "#2e2a40", g2: "#b6a6e0" },
+  { tag: "Tour operators & DMCs", title: "Build itineraries and sell your own inventory", text: "Itinerary builder, departures, costing and extranet.", photo: "carTour", g1: "#23352a", g2: "#9cc79a" },
+  { tag: "Corporate travel", title: "Book within policy, with approvals and spend in view", text: "Corporate booking tool, approvals, GST invoices and MIS.", photo: "carB2E", g1: "#2b2b3d", g2: "#a2a6d9" },
+  { tag: "Travel startups", title: "Go from an idea to a live travel business", text: "Ready-made platforms or a custom build, with supplier APIs connected.", photo: "i-startups", g1: "#3a2a1f", g2: "#e0b48a" },
+];
+
+export const travelWhy: Pair[] = [
+  ["Built for travel", "Every platform we offer is made for travel businesses, not adapted from something else."],
+  ["Live in weeks", "White-label platforms with suppliers and payments connected, so you can start selling sooner."],
+  ["Your brand", "Your name, domain, colours and pricing rules on every page your customers see."],
+  ["Ready-made or custom", "Start on an existing platform or build from scratch, whichever suits your business."],
+  ["Suppliers connected", "Flights, hotels, transfers, insurance and payments through the APIs you choose."],
+  ["One partner", "Setup, integration, training and ongoing support, all from one team."],
+];
+
+export const travelSteps: Pair[] = [
+  ["Understand", "Your travel business, markets and suppliers"],
+  ["Recommend", "White-label, custom, or a mix of both"],
+  ["Configure", "Your brand, pricing rules and payments"],
+  ["Integrate", "Flight, hotel and other supplier APIs"],
+  ["Launch", "Go live and train your team"],
+  ["Grow", "Add products, portals and markets"],
+];
+
+export const travelFaq: Pair[] = [
+  ["What does Elyra do?", "We build travel booking software: white-label booking platforms, B2C, B2B and corporate portals, travel back-office and CRM, and custom travel websites, engines and apps."],
+  ["What is white-label travel booking software?", "A complete booking platform that runs under your brand. You get flights, hotels, holidays and payments without building the technology yourself."],
+  ["Which suppliers can you connect?", "GDS, low-cost carriers, NDC, hotel wholesalers, transfers and activities, travel insurance, bus and car rental, and payment gateways, among others."],
+  ["Can you build a custom travel portal?", "Yes. We build custom travel websites, booking engines, portals and mobile apps around your inventory and business model."],
+  ["How long does it take to launch?", "A white-label platform can go live in a few weeks, depending on the suppliers and payment gateways you need. Custom builds are planned in milestones."],
+  ["Do you offer software beyond travel?", "Yes. HRMS, ERP, expense management, automation, AI and integrations are covered under Business Software."],
+  ["How do we get started?", "Request a demo and tell us about your travel business. We'll show you the platform and recommend where to start."],
+];

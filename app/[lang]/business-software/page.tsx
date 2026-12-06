@@ -2,6 +2,7 @@ import { setLang, type LangParams } from "@/lib/i18n";
 import { ExtraSection, PosterGrid, StepLine } from "@/components/cinematic";
 import { CtaBand, JsonLd, PageHero } from "@/components/sections";
 import { products } from "@/lib/site";
+import { BeyondTravel } from "@/components/BeyondTravel";
 import { breadcrumbSchema, metaFor } from "@/lib/seo";
 
 const path = "/business-software/";
@@ -60,6 +61,8 @@ export default async function BusinessSoftwarePage({ params }: LangParams) {
           ["Go-live & support", "Launch, monitoring and updates"],
         ]} />
       </section>
+
+      <BeyondTravel />
 
       <CtaBand title="Let's map your back office" text="Tell us how your teams work today. We'll recommend where to start and send a rollout plan." preset="Business software" />
       <JsonLd data={breadcrumbSchema(trail, path)} />
