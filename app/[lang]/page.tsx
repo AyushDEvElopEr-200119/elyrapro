@@ -26,12 +26,12 @@ export default async function HomePage({ params }: LangParams) {
         <div className="hw-bg" aria-hidden="true" />
         <HeroWave />
         <div className="hw-content">
-          <p className="hw-badge"><span className="hw-gear" aria-hidden="true">✈</span>Flights · Hotels · Holidays · Payments</p>
+          <p className="hw-badge"><span className="hw-gear" aria-hidden="true">✈</span>Corporate (B2E) · B2B · B2C · DMC</p>
           <h1 className="hw-title">
-            <span className="hl" style={{ "--i": 0 } as React.CSSProperties}><span>Travel booking software,</span></span>
-            <span className="hl" style={{ "--i": 1 } as React.CSSProperties}><span>under <em>your brand.</em></span></span>
+            <span className="hl" style={{ "--i": 0 } as React.CSSProperties}><span>Elyra Shield – Corporate Travel Portal</span></span>
+            <span className="hl" style={{ "--i": 1 } as React.CSSProperties}><span>Bring your client’s travel spend down by <em>35%</em></span></span>
           </h1>
-          <p className="hw-lead">Elyra builds white-label and custom travel technology: booking platforms, B2C, B2B and corporate portals, supplier integrations and the back-office that runs it all.</p>
+          <p className="hw-lead">Elyra builds customized travel projects for corporate travel (B2E), B2B, B2C and DMC, with built-in rules and approvals that bring down your travel expenses.</p>
           <div className="hw-ctas">
             <Link href="/request-demo/" className="hw-btn hw-btn-primary press">Request a Demo <span className="hw-arrow" aria-hidden="true">↗</span></Link>
             <a href="#expertise" className="hw-btn hw-btn-ghost press"><span className="hw-play" aria-hidden="true" />Explore what we do</a>
