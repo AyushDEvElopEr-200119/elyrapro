@@ -2,7 +2,10 @@
 // {{name}} is escaped in HTML; {{{name}}} inserts trusted HTML as is; subjects and text are plain.
 import { company } from "@/lib/site";
 
-export type Template = { subject: string; html: string; text: string };
+/** Content-ID of the logo image attached inline to every email (see sendEmail). */
+export const LOGO_CID = "elyra-logo";
+
+export type Template ={ subject: string; html: string; text: string };
 
 const escapeHtml = (v: string) => v.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const lookup = (vars: Record<string, unknown>, name: string) => (vars[name] === undefined || vars[name] === null ? "" : String(vars[name]));
@@ -21,7 +24,7 @@ export function render(t: Template, vars: Record<string, unknown>) {
 const layout = (heading: string, body: string) => `<!doctype html>
 <html><body style="margin:0;background:#f4f6fb;padding:24px 12px">
 <div style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:#0b1020;font-size:15px;line-height:1.6">
-  <div style="background:#0b1638;padding:20px 28px"><span style="color:#ffffff;font-size:18px;font-weight:700;letter-spacing:2px">ELYRA</span> <span style="color:#fdc12a;font-size:18px;font-weight:700">Technologies</span></div>
+  <div style="background:#ffffff;padding:22px 28px 18px;border-bottom:4px solid #0b1638"><img src="cid:${LOGO_CID}" width="200" height="70" alt="Elyra Technologies" style="display:block;border:0;width:200px;height:70px" /></div>
   <div style="padding:28px">
     <h1 style="margin:0 0 16px;font-size:22px;line-height:1.3">${heading}</h1>
 ${body}

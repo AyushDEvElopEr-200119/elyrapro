@@ -4,7 +4,11 @@
 // It never switches to another provider.
 import { getEffectiveConfig } from "./config";
 import { deliver, DeliveryError, type ConnectionStatus } from "./smtp";
-import { render, TEMPLATES, type TemplateKey } from "./templates";
+import { LOGO_PNG_BASE64 } from "./logo";
+import { LOGO_CID, render, TEMPLATES, type TemplateKey } from "./templates";
+
+/** The header logo, attached inline so it shows without loading anything from the website. */
+const LOGO = { cid: LOGO_CID, filename: "elyra-logo.png", content: Buffer.from(LOGO_PNG_BASE64, "base64"), contentType: "image/png" };
 
 export type SendEmailInput = {
   to: string | string[];
@@ -22,7 +26,7 @@ export async function sendEmail(input: SendEmailInput): Promise<SendResult> {
   if (!to.length || to.some((t) => !EMAIL.test(t))) return { ok: false, status: "Configuration Incomplete", error: "Invalid recipient address." };
   const { subject, html, text } = render(TEMPLATES[input.template], input.variables ?? {});
   try {
-    const { messageId } = await deliver(getEffectiveConfig(), { to, subject, html, text, replyTo: input.replyTo });
+    const { messageId } = await deliver(getEffectiveConfig(), { to, subject, html, text, replyTo: input.replyTo, inlineImages: [LOGO] });
     return { ok: true, messageId };
   } catch (error) {
     const d = error instanceof DeliveryError ? error : new DeliveryError("SMTP Connection Failed", (error as Error).message);

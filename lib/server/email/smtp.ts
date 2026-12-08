@@ -11,6 +11,8 @@ export type OutgoingMessage = {
   html: string;
   text: string;
   replyTo?: string;
+  /** Inline images the HTML shows with src="cid:<cid>". */
+  inlineImages?: { cid: string; filename: string; content: Buffer; contentType: string }[];
 };
 
 /** A send that failed, with a status and a readable reason. */
@@ -138,6 +140,7 @@ async function sendOnce(cfg: EffectiveConfig, m: OutgoingMessage) {
       subject: m.subject,
       html: m.html,
       text: m.text,
+      attachments: m.inlineImages?.map((i) => ({ ...i, contentDisposition: "inline" as const })),
     });
     return { messageId: info.messageId as string };
   } finally {
