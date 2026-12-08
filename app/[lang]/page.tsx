@@ -28,8 +28,9 @@ export default async function HomePage({ params }: LangParams) {
         <div className="hw-content">
           <p className="hw-badge"><span className="hw-gear" aria-hidden="true">✈</span>Corporate (B2E) · B2B · B2C · DMC</p>
           <h1 className="hw-title">
-            <span className="hl" style={{ "--i": 0 } as React.CSSProperties}><span>Elyra Shield – Corporate Travel Portal</span></span>
-            <span className="hl" style={{ "--i": 1 } as React.CSSProperties}><span>Bring your client’s travel spend down by <em>35%</em></span></span>
+            <span className="hl hw-product"><span>Elyra <em>Shield</em></span></span>
+            <span className="hl hw-sub"><span>Corporate Travel Portal</span></span>
+            <span className="hl hw-promise"><span>Bring your client’s travel spend down by <em>35%</em></span></span>
           </h1>
           <p className="hw-lead">Elyra builds customized travel projects for corporate travel (B2E), B2B, B2C and DMC, with built-in rules and approvals that bring down your travel expenses.</p>
           <div className="hw-ctas">
