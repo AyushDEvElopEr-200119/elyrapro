@@ -152,7 +152,7 @@ export const travelRows: { title: string; photo: string; href: string; desc: str
   {
     title: "Travel portals", photo: "tileB2B", href: "/solutions/b2b-travel-portal/",
     desc: "Give every kind of customer the right way to book, from individual travellers to your agent network.",
-    points: [["B2C portal", "Self-service booking for travellers"], ["B2B & B2B2B", "Credit, markups and sub-agents"], ["Corporate travel", "Policies, approvals and spend"]],
+    points: [["Elyra Go", "B2C: self-service booking for travellers"], ["Elyra Bridge", "B2B & B2B2B: credit, markups and sub-agents"], ["Elyra Shield", "Corporate: policies, approvals and spend"]],
   },
   {
     title: "Travel back-office", photo: "tileAdmin", href: "/solutions/travel-management-software/",
@@ -171,12 +171,24 @@ export const travelMarquee = [
   "◈ Payment gateways", "☂ Travel insurance", "₹ Recharge & bills",
 ];
 
-export const travelBusinesses: { tag: string; title: string; text: string; photo: string; g1: string; g2: string }[] = [
-  { tag: "Online travel agencies", title: "Sell flights, hotels and holidays online, under your brand", text: "White-label booking, B2C portals, payments and mobile apps.", photo: "carOTA", g1: "#0d2d3a", g2: "#62c4d6" },
-  { tag: "Travel agents", title: "Online and counter sales in one system", text: "Agency software, CRM, quotes and back-office accounting.", photo: "carB2C", g1: "#0a2463", g2: "#4f7fe0" },
-  { tag: "B2B distributors", title: "Run an agent network with credit and markups per level", text: "B2B and B2B2B portals, sub-agents, wallets and reports.", photo: "carB2B2B", g1: "#2e2a40", g2: "#b6a6e0" },
-  { tag: "Tour operators & DMCs", title: "Build itineraries and sell your own inventory", text: "Itinerary builder, departures, costing and extranet.", photo: "carTour", g1: "#23352a", g2: "#9cc79a" },
-  { tag: "Corporate travel", title: "Book within policy, with approvals and spend in view", text: "Corporate booking tool, approvals, GST invoices and MIS.", photo: "carB2E", g1: "#2b2b3d", g2: "#a2a6d9" },
+// The six Elyra products, as named in the home hero slider.
+export type ElyraProduct = "Shield" | "Bridge" | "Go" | "Horizon" | "Reach" | "Dwell";
+export const elyraProducts: Record<ElyraProduct, { kind: string; href: string }> = {
+  Shield:  { kind: "Corporate Travel Portal",    href: "/solutions/corporate-travel-software/" },
+  Bridge:  { kind: "Business to Business",       href: "/solutions/b2b-travel-portal/" },
+  Go:      { kind: "Business to Customer",       href: "/solutions/b2c-travel-portal/" },
+  Horizon: { kind: "For DMC",                    href: "/solutions/tour-operator-software/" },
+  Reach:   { kind: "Social Media Automation",    href: "/automation/" },
+  Dwell:   { kind: "Property Management System", href: "/request-demo/" },
+};
+
+export const travelBusinesses: { tag: string; title: string; text: string; photo: string; g1: string; g2: string; products?: ElyraProduct[] }[] = [
+  { tag: "Online travel agencies", title: "Sell flights, hotels and holidays online, under your brand", text: "White-label booking, B2C portals, payments and mobile apps.", photo: "carOTA", g1: "#0d2d3a", g2: "#62c4d6", products: ["Go"] },
+  { tag: "Travel agents", title: "Online and counter sales in one system", text: "Agency software, CRM and quotes, with your latest deals posted to social media automatically.", photo: "carB2C", g1: "#0a2463", g2: "#4f7fe0", products: ["Go", "Reach"] },
+  { tag: "B2B distributors", title: "Run an agent network with credit and markups per level", text: "B2B and B2B2B portals, sub-agents, wallets and reports.", photo: "carB2B2B", g1: "#2e2a40", g2: "#b6a6e0", products: ["Bridge"] },
+  { tag: "Tour operators & DMCs", title: "Build itineraries and sell your own inventory", text: "Itinerary builder, departures, costing and extranet.", photo: "carTour", g1: "#23352a", g2: "#9cc79a", products: ["Horizon"] },
+  { tag: "Corporate travel", title: "Book within policy, with approvals and spend in view", text: "Corporate booking tool, approvals, GST invoices and MIS.", photo: "carB2E", g1: "#2b2b3d", g2: "#a2a6d9", products: ["Shield"] },
+  { tag: "Hotels & stays", title: "Run your property and fill your rooms from one screen", text: "Reservations, rates, housekeeping and guest billing, connected to the channels where guests book.", photo: "d-hotel-api", g1: "#3a2f24", g2: "#d6b48a", products: ["Dwell"] },
   { tag: "Travel startups", title: "Go from an idea to a live travel business", text: "Ready-made platforms or a custom build, with supplier APIs connected.", photo: "i-startups", g1: "#3a2a1f", g2: "#e0b48a" },
 ];
 
@@ -200,6 +212,7 @@ export const travelSteps: Pair[] = [
 
 export const travelFaq: Pair[] = [
   ["What does Elyra do?", "We build travel booking software: white-label booking platforms, B2C, B2B and corporate portals, travel back-office and CRM, and custom travel websites, engines and apps."],
+  ["Which Elyra product is right for my business?", "Elyra Shield is our corporate travel portal (B2E), Elyra Bridge serves B2B agent networks, and Elyra Go lets travellers book direct (B2C). Elyra Horizon is built for DMCs and tour operators, Elyra Reach automates your social media, and Elyra Dwell is our property management system for hotels and stays."],
   ["What is white-label travel booking software?", "A complete booking platform that runs under your brand. You get flights, hotels, holidays and payments without building the technology yourself."],
   ["Which suppliers can you connect?", "GDS, low-cost carriers, NDC, hotel wholesalers, transfers and activities, travel insurance, bus and car rental, and payment gateways, among others."],
   ["Can you build a custom travel portal?", "Yes. We build custom travel websites, booking engines, portals and mobile apps around your inventory and business model."],

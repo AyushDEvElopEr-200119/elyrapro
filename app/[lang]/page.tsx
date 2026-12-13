@@ -3,9 +3,10 @@ import Link from "next/link";
 import { Chev } from "@/components/Brand";
 import { Photo } from "@/components/Photo";
 import { HeroWave } from "@/components/HeroWave";
+import { HeroSlider } from "@/components/HeroSlider";
 import { FaqBlock, JsonLd, ProcessTable, Statement, Lines } from "@/components/sections";
 import {
-  travelBusinesses, travelExpertise, travelFaq, travelMarquee, travelRows, travelSteps, travelWhy,
+  elyraProducts, travelBusinesses, travelExpertise, travelFaq, travelMarquee, travelRows, travelSteps, travelWhy,
 } from "@/lib/home";
 import { apis, services } from "@/lib/site";
 import { faqSchema, metaFor, siteDescription } from "@/lib/seo";
@@ -25,19 +26,7 @@ export default async function HomePage({ params }: LangParams) {
       <section className="hero hw" id="hero">
         <div className="hw-bg" aria-hidden="true" />
         <HeroWave />
-        <div className="hw-content">
-          <p className="hw-badge"><span className="hw-gear" aria-hidden="true">✈</span>Corporate (B2E) · B2B · B2C · DMC</p>
-          <h1 className="hw-title">
-            <span className="hl hw-product"><span>Elyra <em>Shield</em></span></span>
-            <span className="hl hw-sub"><span>Corporate Travel Portal</span></span>
-            <span className="hl hw-promise"><span>Bring your client’s travel spend down by <em>35%</em></span></span>
-          </h1>
-          <p className="hw-lead">Elyra builds customized travel projects for corporate travel (B2E), B2B, B2C and DMC, with built-in rules and approvals that bring down your travel expenses.</p>
-          <div className="hw-ctas">
-            <Link href="/request-demo/" className="hw-btn hw-btn-primary press">Request a Demo <span className="hw-arrow" aria-hidden="true">↗</span></Link>
-            <a href="#expertise" className="hw-btn hw-btn-ghost press"><span className="hw-play" aria-hidden="true" />Explore what we do</a>
-          </div>
-        </div>
+        <HeroSlider />
       </section>
 
       {/* ============ STATEMENT ============ */}
@@ -148,7 +137,16 @@ export default async function HomePage({ params }: LangParams) {
               {travelBusinesses.map((m) => (
                 <article className="car-slide" style={{ "--g1": m.g1, "--g2": m.g2 } as React.CSSProperties} key={m.tag}>
                   <div className="car-art"><Photo name={m.photo} sizes="100vw" /></div>
-                  <div className="car-glass"><small>{m.tag}</small><h3>{m.title}</h3><p>{m.text}</p></div>
+                  <div className="car-glass">
+                    <small>{m.tag}</small><h3>{m.title}</h3><p>{m.text}</p>
+                    {m.products && (
+                      <ul className="car-products">
+                        {m.products.map((p) => (
+                          <li key={p}><Link href={elyraProducts[p].href} className="car-product press"><b>Elyra {p}</b><span>{elyraProducts[p].kind}</span></Link></li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
                 </article>
               ))}
             </div>
