@@ -3302,3 +3302,158 @@ html.is-scrubbing, html.is-scrubbing * { user-select: none; }
 
 /* spam trap: a field people never see (bots fill it in, and the server then ignores the message) */
 .lead .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+/* ============ HOME HERO SLIDER: six Elyra products (components/HeroSlider.tsx) ============
+   Each slide swaps the headline, lead and accent colour; a tab per product sits at the foot of
+   the hero with a bar that fills over the slide's 10 seconds. */
+.hs {
+  --hs-a: #a78bfa; --hs-b: #ec4899;
+  width: 100%; flex: 1;
+  display: flex; flex-direction: column; align-items: center;
+}
+/* a soft glow in the slide's colour, behind the copy */
+.hs::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(45% 40% at 50% 32%, color-mix(in srgb, var(--hs-a) 22%, transparent) 0%, transparent 70%);
+  transition: background 1.2s var(--ease);
+}
+.hs .hw-title em { background-image: linear-gradient(90deg, var(--hs-a) 0%, var(--hs-b) 100%); }
+.hs .hw-gear { color: var(--hs-a); }
+.hs .hw-btn-primary {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--hs-a) 55%, #3b2ff5) 0%, color-mix(in srgb, var(--hs-b) 55%, #5b3cf6) 100%);
+  box-shadow: 0 14px 40px -12px color-mix(in srgb, var(--hs-b) 80%, transparent), inset 0 1px 0 rgb(255 255 255 / .25);
+}
+.hs-slide { padding-top: clamp(6.5rem, 13vh, 8.5rem); }
+.hs-slide .hw-lead { max-width: 42rem; min-height: 3.2em; }
+
+/* product tabs */
+.hs-nav {
+  position: absolute; z-index: 2;
+  left: 50%; bottom: clamp(1rem, 3vh, 2rem); translate: -50% 0;
+  width: min(1320px, 100% - var(--gutter) * 2);
+  display: flex; align-items: stretch; gap: .5rem;
+  padding: .45rem;
+  border-radius: 20px;
+  background: rgb(12 16 40 / .55);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12), 0 20px 50px -20px rgb(0 0 0 / .6);
+  animation: fade-up 1s var(--ease-out) .8s backwards;
+}
+.hs-tabs { flex: 1; display: grid; grid-template-columns: repeat(6, 1fr); gap: .35rem; margin: 0; padding: 0; list-style: none; }
+.hs-tab {
+  position: relative; width: 100%; height: 100%;
+  display: grid; grid-template-columns: auto 1fr; column-gap: .55rem; align-content: center;
+  padding: .85rem .9rem .8rem;
+  border: 0; border-radius: 14px;
+  background: transparent; color: rgb(255 255 255 / .6);
+  text-align: start; font: inherit; cursor: pointer;
+  transition: background .3s var(--ease), color .3s var(--ease);
+}
+.hs-tab:hover { background: rgb(255 255 255 / .06); color: #fff; }
+.hs-tab.is-on { background: rgb(255 255 255 / .1); color: #fff; }
+.hs-tab:focus-visible, .hs-pause:focus-visible { outline: 2px solid var(--hs-a); outline-offset: 2px; }
+.hs-num { grid-row: span 2; font-size: .7rem; letter-spacing: .06em; padding-top: .2rem; opacity: .7; }
+.hs-tab.is-on .hs-num { color: var(--hs-a); opacity: 1; }
+.hs-tab b { font-size: .95rem; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+.hs-tab small { font-size: .74rem; line-height: 1.3; opacity: .75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* the progress bar along the top of each tab */
+.hs-bar { position: absolute; left: .9rem; right: .9rem; top: .35rem; height: 2px; border-radius: 2px; background: rgb(255 255 255 / .12); overflow: hidden; }
+.hs-bar i { position: absolute; inset: 0; transform-origin: left; scale: 0 1; border-radius: inherit; background: linear-gradient(90deg, var(--hs-a), var(--hs-b)); }
+[dir="rtl"] .hs-bar i { transform-origin: right; }
+.hs-tab.is-on .hs-bar i { animation: hs-fill var(--hs-ms) linear forwards; }
+.hs.is-paused .hs-tab.is-on .hs-bar i { animation-play-state: paused; }
+@keyframes hs-fill { to { scale: 1 1; } }
+.hs-pause {
+  flex: none; width: 2.75rem;
+  border: 0; border-radius: 14px;
+  background: rgb(255 255 255 / .06); color: #fff;
+  font-size: .7rem; letter-spacing: -.1em; cursor: pointer;
+  transition: background .3s var(--ease);
+}
+.hs-pause:hover { background: rgb(255 255 255 / .14); }
+
+@media (max-width: 1100px) {
+  .hs-tab small { display: none; }
+  .hs-tab b { font-size: .88rem; }
+}
+@media (max-width: 860px) {
+  .hs-tabs { display: flex; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; }
+  .hs-tabs::-webkit-scrollbar { display: none; }
+  .hs-tabs li { flex: none; scroll-snap-align: start; }
+  .hs-tab { padding: .8rem .85rem .7rem; }
+  .hs-slide .hw-lead { min-height: 0; }
+}
+@media (max-width: 560px) {
+  .hs-nav { border-radius: 16px; gap: .35rem; padding: .35rem; }
+  .hs-num { display: none; }
+  .hs-tab { grid-template-columns: 1fr; }
+  .hs-tab b { font-size: .82rem; }
+}
+/* reduced motion: no moving bar, the current tab is simply full */
+@media (prefers-reduced-motion: reduce) {
+  .hs-tab.is-on .hs-bar i { scale: 1 1; }
+}
+/* keep the tab bar clear of the floating WhatsApp / back-to-top buttons in the corners */
+.hs-nav { width: min(1180px, 100% - 10rem); }
+.hs-tab small { white-space: normal; text-overflow: clip; }
+@media (max-width: 860px) { .hs-nav { width: calc(100% - var(--gutter) * 2 - 4rem); translate: 0 0; left: var(--gutter); } [dir="rtl"] .hs-nav { left: auto; right: var(--gutter); } }
+/* phones and small tablets: the tabs become a row of six progress segments right under the
+   buttons (the slide's own heading already names the product), clear of the corner buttons */
+@media (max-width: 860px) {
+  .hs-slide.hw-content { padding-bottom: 0; }
+  .hs-nav, [dir="rtl"] .hs-nav {
+    position: relative; left: auto; right: auto; bottom: auto; translate: none;
+    width: min(100% - var(--gutter) * 2, 30rem);
+    margin: 1.75rem auto clamp(15rem, 62vw, 20rem);
+    padding: .3rem; gap: .3rem; border-radius: 999px;
+  }
+  .hs-tabs { display: grid; grid-template-columns: repeat(6, 1fr); overflow: visible; gap: .25rem; }
+  .hs-tab { display: block; height: 2.25rem; padding: 0; border-radius: 999px; }
+  .hs-tab.is-on { background: transparent; }
+  .hs-tab b, .hs-tab small, .hs-num { display: none; }
+  .hs-bar { left: .3rem; right: .3rem; top: 50%; translate: 0 -50%; height: 3px; }
+  .hs-tab.is-done .hs-bar i { scale: 1 1; opacity: .55; }
+  .hs-pause { width: 2.25rem; height: 2.25rem; border-radius: 50%; }
+}
+
+/* slider backgrounds: a photo per product, cross-faded over the navy sky. Slide 1 has no photo,
+   so the original sky and particle wave show through. */
+.hs-media { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.hs-photo { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s var(--ease); }
+.hs-photo.is-on { opacity: 1; }
+.hs-photo img { width: 100%; height: 100%; object-fit: cover; scale: 1.06; transition: scale 11s linear; }
+.hs-photo.is-on img { scale: 1; }
+/* a navy tint and the slide's accent, so the white copy always reads */
+.hs-media::after {
+  content: ""; position: absolute; inset: 0; opacity: 0;
+  transition: opacity 1.2s var(--ease);
+  background:
+    radial-gradient(60% 55% at 50% 40%, rgb(13 17 41 / .55) 0%, rgb(13 17 41 / .25) 100%),
+    linear-gradient(180deg, rgb(13 17 41 / .7) 0%, rgb(13 17 41 / .45) 40%, rgb(13 17 41 / .85) 100%),
+    linear-gradient(135deg, color-mix(in srgb, var(--hs-a) 20%, transparent), color-mix(in srgb, var(--hs-b) 20%, transparent));
+}
+.hs-media.has-photo::after { opacity: 1; }
+/* the wave belongs to slide 1: it fades out under the photos */
+.hero.hw:has(.hs-media.has-photo) .hw-canvas { opacity: 0; }
+.hero.hw .hw-canvas { transition: opacity 1.2s var(--ease); }
+.hs .hw-title, .hs .hw-lead { text-shadow: 0 2px 24px rgb(0 0 0 / .35); }
+.hs .hw-title em { text-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .hs-photo img { transition: none; scale: 1; } }
+
+/* "Travel businesses we power": the Elyra product that serves each kind of business */
+.car-glass p { margin-top: 0; }
+.car-glass:not(:has(.car-products)) p { margin-top: auto; }
+.car-products { margin: auto 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; }
+.car-product {
+  display: inline-flex; flex-direction: column; gap: .1rem;
+  padding: .55rem .95rem .6rem;
+  border-radius: 16px;
+  color: #fff;
+  background: rgb(255 255 255 / .16);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .3);
+  transition: background .3s var(--ease);
+}
+.car-product:hover { background: rgb(255 255 255 / .28); }
+.car-product b { font-size: .95rem; font-weight: 700; letter-spacing: -0.01em; }
+.car-product span { font-family: var(--mono); font-size: .66rem; letter-spacing: .03em; opacity: .85; }
