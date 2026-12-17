@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { apis, company, products, services, solutions } from "@/lib/site";
 import { posts } from "@/lib/blog";
+import { elyraHref, elyraProducts } from "@/lib/elyra";
 import { hasSamples } from "@/lib/testimonials";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -8,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ({ url: company.url + path, changeFrequency, priority, path });
   const pages = [
     entry("/", 1, "weekly"),
+    entry("/products/", 0.9), ...elyraProducts.map((p) => entry(elyraHref(p.slug), 0.9)),
     entry("/solutions/", 0.9), ...solutions.map((s) => entry(`/solutions/${s.slug}/`, 0.8)),
     entry("/business-software/", 0.9), ...products.map((p) => entry(`/business-software/${p.slug}/`, 0.8)),
     entry("/automation/", 0.9),

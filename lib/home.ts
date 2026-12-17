@@ -143,29 +143,6 @@ export const travelExpertise: Pair[] = [
   ["Back-office & CRM", "Bookings, accounting, enquiries and reports in the same system your sales run on."],
 ];
 
-export const travelRows: { title: string; photo: string; href: string; desc: string; points: Pair[] }[] = [
-  {
-    title: "Booking platforms", photo: "tileWL", href: "/solutions/white-label-travel-booking-software/",
-    desc: "Launch a complete online travel business under your own brand, with live inventory and payments from day one.",
-    points: [["White-label booking", "A platform with your name on it"], ["Flights & hotels", "Search, fares, rooms and rates"], ["Holidays", "Packages, departures and pricing"]],
-  },
-  {
-    title: "Travel portals", photo: "tileB2B", href: "/solutions/b2b-travel-portal/",
-    desc: "Give every kind of customer the right way to book, from individual travellers to your agent network.",
-    points: [["Elyra Go", "B2C: self-service booking for travellers"], ["Elyra Bridge", "B2B & B2B2B: credit, markups and sub-agents"], ["Elyra Shield", "Corporate: policies, approvals and spend"]],
-  },
-  {
-    title: "Travel back-office", photo: "tileAdmin", href: "/solutions/travel-management-software/",
-    desc: "Run the business behind the bookings: accounts, supplier payments, your own contracted inventory and customer follow-up.",
-    points: [["Travel management", "Accounting and reports"], ["Extranet", "Sell your own fares, hotels and packages"], ["Travel CRM", "Enquiries, quotes and follow-ups"]],
-  },
-  {
-    title: "Custom travel technology", photo: "tileCorp", href: "/custom-development/",
-    desc: "When a ready-made platform isn't the right fit, we build the travel website, engine, app or portal you need.",
-    points: [["Booking engines", "Built around your inventory"], ["Mobile apps", "Android & iOS for travellers and agents"], ["Integrations", "Connect the systems you already use"]],
-  },
-];
-
 export const travelMarquee = [
   "✈ Flights & GDS", "▦ Hotels", "◎ Holidays", "⇄ Transfers & activities", "▭ Bus & car",
   "◈ Payment gateways", "☂ Travel insurance", "₹ Recharge & bills",
@@ -174,12 +151,12 @@ export const travelMarquee = [
 // The six Elyra products, as named in the home hero slider.
 export type ElyraProduct = "Shield" | "Bridge" | "Go" | "Horizon" | "Reach" | "Dwell";
 export const elyraProducts: Record<ElyraProduct, { kind: string; href: string }> = {
-  Shield:  { kind: "Corporate Travel Portal",    href: "/solutions/corporate-travel-software/" },
-  Bridge:  { kind: "Business to Business",       href: "/solutions/b2b-travel-portal/" },
-  Go:      { kind: "Business to Customer",       href: "/solutions/b2c-travel-portal/" },
-  Horizon: { kind: "For DMC",                    href: "/solutions/tour-operator-software/" },
-  Reach:   { kind: "Social Media Automation",    href: "/automation/" },
-  Dwell:   { kind: "Property Management System", href: "/request-demo/" },
+  Shield:  { kind: "Corporate Travel Portal",    href: "/products/elyra-shield/" },
+  Bridge:  { kind: "Business to Business",       href: "/products/elyra-bridge/" },
+  Go:      { kind: "Business to Customer",       href: "/products/elyra-go/" },
+  Horizon: { kind: "For DMC",                    href: "/products/elyra-horizon/" },
+  Reach:   { kind: "Social Media Automation",    href: "/products/elyra-reach/" },
+  Dwell:   { kind: "Property Management System", href: "/products/elyra-dwell/" },
 };
 
 export const travelBusinesses: { tag: string; title: string; text: string; photo: string; g1: string; g2: string; products?: ElyraProduct[] }[] = [

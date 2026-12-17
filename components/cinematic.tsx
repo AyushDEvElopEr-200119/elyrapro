@@ -54,12 +54,12 @@ export function ModuleCinema({ title, intro, image, modules }: { title: string; 
 const roleIcon: Record<string, string> = {
   Traveler: "✈", Agent: "⌘", Owner: "◎", Team: "✦", Admin: "⌘", Customer: "✦", Sales: "⇄", Marketing: "✺", Support: "☏",
   Employee: "✦", Manager: "⌘", HR: "◎", Finance: "◎", Operations: "⌘", Leadership: "◎",
-  Household: "⌂", Family: "✦", Accountant: "▤", Cashier: "▤", Analyst: "◎",
+  "Front desk": "⌂", Household: "⌂", Family: "✦", Accountant: "▤", Cashier: "▤", Analyst: "◎",
 };
 const roleLabel: Record<string, string> = {
   Traveler: "For travellers", Agent: "For agents", Owner: "For owners", Team: "For your team", Admin: "For your team", Customer: "For customers", Sales: "For sales",
   Marketing: "For marketing", Support: "For support", Employee: "For employees", Manager: "For managers", HR: "For HR",
-  Finance: "For finance", Operations: "For operations", Leadership: "For leadership", Household: "For your household",
+  Finance: "For finance", Operations: "For operations", Leadership: "For leadership", "Front desk": "For reception", Household: "For your household",
   Family: "For the family", Accountant: "For accountants", Cashier: "For cashiers", Analyst: "For analysts",
 };
 

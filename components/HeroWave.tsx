@@ -33,6 +33,7 @@ export function HeroWave() {
     };
 
     const draw = (time: number) => {
+      if (!w || !h) return;   // not laid out yet (hidden or background tab); the ResizeObserver draws it later
       const t = (time - t0) / 1000;
       ctx.clearRect(0, 0, w, h);
       ctx.globalCompositeOperation = "lighter";
