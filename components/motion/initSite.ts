@@ -17,8 +17,6 @@ const $ = <T extends Element = El>(s: string, el: ParentNode = document) => el.q
 const $$ = <T extends Element = El>(s: string, el: ParentNode = document) => [...el.querySelectorAll<T>(s)];
 
 export function initSite(): () => void {
-  const canHover = matchMedia("(hover: hover)").matches;
-
   const ac = new AbortController();
   const on = <K extends string>(
     target: EventTarget, type: K, fn: (e: any) => void, opts: AddEventListenerOptions = {},
@@ -30,7 +28,8 @@ export function initSite(): () => void {
   const header = $("#header");
   const menuBtn = $("#menuBtn");
   const menu = $("#mobileMenu");
-  const megaItems = $$(".has-mega");
+  // looked up on use, not once at start-up: menu items can be replaced while the page is open
+  const megaItems = () => $$(".has-mega");
 
   const scrollToTarget = (target: El) => scrollTo({ top: target.getBoundingClientRect().top + scrollY - 90, behavior: "smooth" });
 
@@ -56,7 +55,7 @@ export function initSite(): () => void {
 
   let closeTimer = 0;
   function openMega(li: El) {
-    megaItems.forEach((x) => x !== li && closeMega(x));
+    megaItems().forEach((x) => x !== li && closeMega(x));
     const btn = $(".nav-link", li)!;
     if (btn.getAttribute("aria-expanded") === "true") return;
     fitMega(li);
@@ -70,7 +69,7 @@ export function initSite(): () => void {
     btn.setAttribute("aria-expanded", "false");
     $(".mega", li)!.classList.remove("open");
   }
-  const closeAllMega = () => megaItems.forEach((li) => closeMega(li));
+  const closeAllMega = () => megaItems().forEach((li) => closeMega(li));
 
   /* ---------- same-page anchors (runs before Next's <Link>) ---------- */
   on(document, "click", (e: MouseEvent) => {
@@ -119,29 +118,44 @@ export function initSite(): () => void {
   });
 
   /* ---------- mega menus: open on hover or click, close on Esc / outside ---------- */
-  megaItems.forEach((li) => {
-    const btn = $(".nav-link", li)!;
-    on(btn, "click", () => {
-      const open = btn.getAttribute("aria-expanded") === "true";
-      // a click that lands just after hover opened the panel shouldn't immediately close it
-      if (open && performance.now() - Number(li.dataset.openedAt || 0) > 400) closeMega(li);
-      else openMega(li);
-    });
-    if (canHover) {
-      on(li, "pointerenter", () => { clearTimeout(closeTimer); openMega(li); });
-      on(li, "pointerleave", () => { closeTimer = later(() => closeMega(li), 160); });
-    }
-    on(li, "focusout", (e: FocusEvent) => { if (!li.contains(e.relatedTarget as Node)) closeMega(li); });
-    $$("a", li).forEach((a) => on(a, "click", () => closeMega(li)));
+  // Listeners sit on the document so they also cover items added after start-up.
+  const megaOf = (t: EventTarget | null) => (t instanceof Element ? t.closest<El>(".has-mega") : null);
+  on(document, "click", (e: MouseEvent) => {
+    const li = megaOf(e.target);
+    if (!li) return;
+    if ((e.target as Element).closest("a")) return closeMega(li);
+    const btn = (e.target as Element).closest(".nav-link");
+    if (!btn) return;
+    const open = btn.getAttribute("aria-expanded") === "true";
+    // a click that lands just after hover opened the panel shouldn't immediately close it
+    if (open && performance.now() - Number(li.dataset.openedAt || 0) > 400) closeMega(li);
+    else openMega(li);
+  });
+  // hover follows the pointer in use, not the device, so a mouse on a touchscreen laptop works; touch uses click
+  on(document, "pointerover", (e: PointerEvent) => {
+    const li = megaOf(e.target);
+    if (!li || e.pointerType === "touch" || megaOf(e.relatedTarget) === li) return;
+    clearTimeout(closeTimer);
+    openMega(li);
+  });
+  on(document, "pointerout", (e: PointerEvent) => {
+    const li = megaOf(e.target);
+    if (!li || e.pointerType === "touch" || megaOf(e.relatedTarget) === li) return;
+    clearTimeout(closeTimer);
+    closeTimer = later(() => closeMega(li), 160);
+  });
+  on(document, "focusout", (e: FocusEvent) => {
+    const li = megaOf(e.target);
+    if (li && megaOf(e.relatedTarget) !== li) closeMega(li);
   });
   on(document, "keydown", (e: KeyboardEvent) => {
     if (e.key !== "Escape") return;
-    const open = megaItems.find((li) => $(".nav-link", li)!.getAttribute("aria-expanded") === "true");
+    const open = megaItems().find((li) => $(".nav-link", li)!.getAttribute("aria-expanded") === "true");
     if (open) { closeMega(open); $(".nav-link", open)!.focus(); }
     setMenu(false);
   });
   on(document, "pointerdown", (e: PointerEvent) => { if (!(e.target as Element).closest(".has-mega")) closeAllMega(); });
-  on(window, "resize", () => megaItems.filter((li) => $(".nav-link", li)!.getAttribute("aria-expanded") === "true").forEach(fitMega));
+  on(window, "resize", () => megaItems().filter((li) => $(".nav-link", li)!.getAttribute("aria-expanded") === "true").forEach(fitMega));
 
   /* ---------- mobile menu ---------- */
   if (menu && menuBtn) {

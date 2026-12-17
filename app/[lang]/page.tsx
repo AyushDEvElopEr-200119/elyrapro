@@ -6,8 +6,9 @@ import { HeroWave } from "@/components/HeroWave";
 import { HeroSlider } from "@/components/HeroSlider";
 import { FaqBlock, JsonLd, ProcessTable, Statement, Lines } from "@/components/sections";
 import {
-  elyraProducts, travelBusinesses, travelExpertise, travelFaq, travelMarquee, travelRows, travelSteps, travelWhy,
+  elyraProducts, travelBusinesses, travelExpertise, travelFaq, travelMarquee, travelSteps, travelWhy,
 } from "@/lib/home";
+import { elyraHref, elyraProducts as products } from "@/lib/elyra";
 import { apis, services } from "@/lib/site";
 import { faqSchema, metaFor, siteDescription } from "@/lib/seo";
 
@@ -49,30 +50,30 @@ export default async function HomePage({ params }: LangParams) {
         </div>
       </section>
 
-      {/* ============ READY-TO-USE SOLUTIONS: one split card per area ============ */}
+      {/* ============ ELYRA PRODUCTS: one split card per product ============ */}
       <section className="products" id="solutions">
         <div className="products-head container">
-          <h2 className="h2 reveal">Ready-made travel<br />platforms</h2>
+          <h2 className="h2 reveal">Six products,<br />made for travel</h2>
           <div className="products-intro reveal">
-            <p>Ready-to-deploy travel platforms get you selling sooner, and we can tailor them to the way you work.</p>
-            <Link href="/solutions/" className="link">Compare all solutions <Chev /></Link>
+            <p>Ready to deploy under your brand, and tailored to the way you work. Start with one, or use several together.</p>
+            <Link href="/products/" className="link">See all products <Chev /></Link>
           </div>
         </div>
 
         <div className="product-rows container">
-          {travelRows.map((row, i) => (
-            <article className="prow reveal" key={row.title}>
-              <Link href={row.href} className="prow-media press" aria-label={row.title}>
-                <Photo name={row.photo} sizes="(min-width: 861px) 56vw, 92vw" className="tile-bg" />
+          {products.map((p, i) => (
+            <article className="prow prow-product reveal" key={p.slug}>
+              <Link href={elyraHref(p.slug)} className="prow-media press" aria-label={`${p.name}, ${p.kind}`}>
+                <Photo name={p.home.photo} sizes="(min-width: 861px) 56vw, 92vw" className="tile-bg" />
                 <ul className="tile-hl">
-                  {row.points.map(([t, d], j) => <li key={t}><span className="mono">{pad(j)}</span><b>{t}</b><p>{d}</p></li>)}
+                  {p.home.points.map(([t, d], j) => <li key={t}><span className="mono">{pad(j)}</span><b>{t}</b><p>{d}</p></li>)}
                 </ul>
               </Link>
               <div className="prow-copy">
-                <span className="prow-num mono">{pad(i)}</span>
-                <h3 className="prow-title">{row.title}</h3>
-                <p>{row.desc}</p>
-                <Link href={row.href} className="link">Explore {row.title.toLowerCase()} <Chev /></Link>
+                <span className="prow-num mono">{pad(i)} · {p.kind}</span>
+                <h3 className="prow-title">{p.name}</h3>
+                <p>{p.home.desc}</p>
+                <Link href={elyraHref(p.slug)} className="link">Explore {p.name} <Chev /></Link>
               </div>
             </article>
           ))}

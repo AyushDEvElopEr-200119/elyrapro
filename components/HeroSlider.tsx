@@ -13,8 +13,8 @@ const slides = [
     icon: "✈",
     promise: <>Bring your client’s travel spend down by <em>35%</em></>,
     lead: "Policies, approvals and spend control built in, so every trip your teams book follows the rules and costs less.",
-    href: "/solutions/corporate-travel-software/",
-    photo: null,
+    href: "/products/elyra-shield/",
+    photo: "tileCorp",
     accent: ["#a78bfa", "#ec4899"],
   },
   {
@@ -24,7 +24,7 @@ const slides = [
     icon: "⇄",
     promise: <>One portal for every <em>agent</em> you sell through</>,
     lead: "Credit limits, markups and sub-agents managed in one place, with live flights, hotels and holidays for your partners.",
-    href: "/solutions/b2b-travel-portal/",
+    href: "/products/elyra-bridge/",
     photo: "d-b2b-travel-portal",
     accent: ["#38bdf8", "#6366f1"],
   },
@@ -35,7 +35,7 @@ const slides = [
     icon: "➜",
     promise: <>Let travellers book <em>direct</em>, under your brand</>,
     lead: "A fast, mobile-first booking site for flights, hotels and holidays, with payments built in and your brand on every page.",
-    href: "/solutions/b2c-travel-portal/",
+    href: "/products/elyra-go/",
     photo: "d-b2c-travel-portal",
     accent: ["#34d399", "#06b6d4"],
   },
@@ -46,7 +46,7 @@ const slides = [
     icon: "◎",
     promise: <>Build, price and sell <em>destination</em> packages</>,
     lead: "Itineraries, departures, costing and supplier contracts in one system, so your team quotes faster and sells more.",
-    href: "/solutions/tour-operator-software/",
+    href: "/products/elyra-horizon/",
     photo: "i-dmcs",
     accent: ["#fbbf24", "#f97316"],
   },
@@ -57,7 +57,7 @@ const slides = [
     icon: "✦",
     promise: <>Put your travel deals in front of <em>more people</em></>,
     lead: "Plan, create and publish posts across your social channels automatically, and turn followers into enquiries.",
-    href: "/automation/",
+    href: "/products/elyra-reach/",
     photo: "d-recharge-utility-api",
     accent: ["#f472b6", "#a855f7"],
   },
@@ -68,7 +68,7 @@ const slides = [
     icon: "⌂",
     promise: <>Run your property from <em>one screen</em></>,
     lead: "Reservations, rates, housekeeping and guest billing together, connected to the channels where guests book.",
-    href: "/request-demo/",
+    href: "/products/elyra-dwell/",
     photo: "d-hotel-api",
     accent: ["#2dd4bf", "#3b82f6"],
   },
@@ -107,14 +107,7 @@ export function HeroSlider() {
       aria-roledescription="carousel"
       aria-label="Elyra products"
     >
-      {/* one photo per product slide, cross-faded; the first slide has none and shows the wave */}
-      <div className={`hs-media${s.photo ? " has-photo" : ""}`} aria-hidden="true">
-        {slides.map((t, i) => t.photo && (
-          <div className={`hs-photo${i === index ? " is-on" : ""}`} key={t.name}>
-            <Photo name={t.photo} sizes="100vw" />
-          </div>
-        ))}
-      </div>
+      <div className="hs-stage">
       <div
         className="hs-slide hw-content"
         key={index}
@@ -134,6 +127,18 @@ export function HeroSlider() {
           <Link href="/request-demo/" className="hw-btn hw-btn-primary press">Request a Demo <span className="hw-arrow" aria-hidden="true">↗</span></Link>
           <Link href={s.href} className="hw-btn hw-btn-ghost press">Explore Elyra {s.name}</Link>
         </div>
+      </div>
+
+      {/* one photo per product, cross-faded in a frame */}
+      <div className="hs-visual" aria-hidden="true">
+        <div className="hs-frame">
+          {slides.map((t, i) => (
+            <div className={`hs-photo${i === index ? " is-on" : ""}`} key={t.name}>
+              <Photo name={t.photo} sizes="(min-width: 861px) 42vw, 92vw" priority={i === 0} />
+            </div>
+          ))}
+        </div>
+      </div>
       </div>
 
       <div className="hs-nav">

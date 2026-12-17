@@ -1,5 +1,6 @@
 // Company details and navigation used by every page.
 // Replace the placeholder contact details once they are confirmed.
+import { elyraHref, elyraProducts } from "./elyra";
 
 /**
  * The site's public address, used for canonical links, the sitemap and social previews.
@@ -93,6 +94,15 @@ const solutionLinks = (group: string): NavLink[] =>
 
 // Primary navigation. `mega` entries open a panel on desktop and an accordion on mobile.
 export const nav: NavItem[] = [
+  { label: "Home", href: "/" },
+  {
+    label: "Our Products",
+    mega: {
+      columns: [
+        { title: "Elyra products", links: elyraProducts.map((p) => ({ href: elyraHref(p.slug), label: p.name, desc: p.kind })) },
+      ],
+    },
+  },
   {
     label: "Solutions",
     mega: {
@@ -157,7 +167,6 @@ export const nav: NavItem[] = [
       },
     },
   },
-  { label: "Industries", href: "/industries/" },
   {
     label: "Company",
     mega: {
